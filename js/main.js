@@ -133,6 +133,51 @@
     el.textContent = String(new Date().getFullYear());
   });
 
+  /* ---------- Hero services slider ---------- */
+  var heroSlider = doc.querySelector("[data-hero-slider]");
+  if (heroSlider) {
+    var slides = Array.prototype.slice.call(heroSlider.querySelectorAll(".hero-panel__slide"));
+    var dots = Array.prototype.slice.call(heroSlider.querySelectorAll("[data-slide-dot]"));
+    var current = 0;
+    var timer = null;
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("is-active", i === current);
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === current);
+      });
+    }
+
+    function start() {
+      if (reducedMotion || slides.length < 2) return;
+      stop();
+      timer = window.setInterval(function () {
+        goTo(current + 1);
+      }, 3200);
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () {
+        goTo(i);
+        start();
+      });
+    });
+
+    heroSlider.addEventListener("mouseenter", stop);
+    heroSlider.addEventListener("mouseleave", start);
+    start();
+  }
+
   /* ---------- FAQ: keep one answer open at a time ---------- */
   var faqItems = Array.prototype.slice.call(doc.querySelectorAll(".faq-item"));
   faqItems.forEach(function (item) {
@@ -149,7 +194,7 @@
 
   if (form) {
     var status = form.querySelector("[data-form-status]");
-    var destination = form.getAttribute("data-email") || "hello@summitstrategicfinance.com";
+    var destination = form.getAttribute("data-email") || "hello@summit-strategic-finance.com";
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();

@@ -127,6 +127,23 @@
   pointer-events: none;
 }
 
+.hero-panel--graphic {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-panel--graphic::before {
+  display: none;
+}
+
+.hero-panel__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero-panel__inner {
   position: relative;
   overflow: hidden;
@@ -159,6 +176,77 @@
 .hero-panel__top { top: 1rem; }
 .hero-panel__bottom { bottom: 1rem; }
 
+.hero-panel__slider {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 3.4rem;
+  z-index: 2;
+  max-width: 18rem;
+}
+.hero-panel__slider-label {
+  margin: 0 0 0.55rem;
+  color: rgba(214, 185, 130, 0.82);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.hero-panel__slides {
+  position: relative;
+  min-height: 3.4rem;
+}
+.hero-panel__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.hero-panel__slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hero-panel__dots {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+.hero-panel__dots button {
+  width: 1.5rem;
+  height: 2px;
+  padding: 0;
+  border: 0;
+  background: rgba(246, 245, 241, 0.28);
+  cursor: pointer;
+  transition: background 0.25s ease, width 0.25s ease;
+}
+.hero-panel__dots button:hover { background: rgba(246, 245, 241, 0.55); }
+.hero-panel__dots button.is-active {
+  width: 2rem;
+  background: var(--gold);
+}
+
+.hero-ascent-path {
+  opacity: 0.8;
+  animation: heroAscentFlow 18s linear infinite;
+}
+
+.hero-ascent-start {
+  opacity: 0.7;
+}
+
+@keyframes heroAscentFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -280; }
+}
+
 .hero-float {
   position: absolute;
   left: clamp(-2.25rem, -3vw, -1rem);
@@ -176,10 +264,15 @@
 
 .hero-float__logo {
   display: block;
-  width: 5.5rem;
+  width: 4.5rem;
   height: auto;
-  flex: none;
+  flex: 0 0 auto;
   mix-blend-mode: multiply;
+}
+
+.hero-float__text {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .hero-float__mark {
@@ -999,7 +1092,10 @@
 @media (max-width: 680px) {
   .hero-proof { gap: 1.5rem 2rem; }
   .hero-proof li { min-width: 7.5rem; }
-  .hero-float { position: relative; left: auto; bottom: auto; margin: -0.5rem auto 0; width: calc(100% - 2rem); max-width: 22rem; }
+  .hero-panel__slider { bottom: 2.8rem; left: 1rem; right: 1rem; max-width: none; }
+  .hero-panel__slides { min-height: 2.8rem; }
+  .hero-float { position: relative; left: auto; bottom: auto; margin: -0.5rem auto 0; width: calc(100% - 2rem); max-width: 22rem; gap: 0.75rem; }
+  .hero-float__logo { width: 4rem; }
   .hero-art { padding-bottom: 1.25rem; }
   .services-grid { grid-template-columns: 1fr; }
   .service-card:last-child { grid-column: auto; }
